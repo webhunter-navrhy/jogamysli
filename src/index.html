@@ -1,60 +1,48 @@
-{% extends "_v10.html" %}
-{% import "_m10.html" as m with context %}
+{% extends "_v11.html" %}
+{% import "_m11.html" as m with context %}
 {% set titulek = "Jóga mysli – práce s myslí a Akademie | Radana Makariusová" %}
 {% set popis = "Jóga mysli je vlastní přístup PhDr. Radany Makariusové k práci s myslí. Individuální Akademie Jógy mysli v Praze i online, úvodní informativní konzultace zdarma." %}
 {% set cesta = "" %}
 {% set volby = ["Úvodní setkání", "Akademie Jógy mysli", "Transformační energetické procesy", "Meditace do uší", "Retreaty", "Online kurz"] %}
-{% set stuha = ["o-radosti", "o-propojeni", "nitro-je-poklad", "o-dobru", "ze-tmy-do-svetla", "o-odvaze", "o-uzdraveni", "o-hojnosti-a-blahobytu", "o-smireni", "tady-a-ted", "o-zmene", "o-spolupraci", "o-realite-a-osudu", "o-uvolneni-lpeni"] %}
 {% block telo %}domu{% endblock %}
 {% block obsah %}
 
-{# 1 · Úvod v10: světlý, velký nadpis vlevo, vpravo obraz O důvěře ve vyšší Já celý a ostrý v kruhu, kolem něj „dech“ #}
+{# 1 · Úvod v11 „Quiet Luxury“ podle návrhu Radany (2. 12.): vanilkový, na středu, velká fotka z jejích cest v tenkém rámu, matný zlatý kruh #}
 <section class="uvod" aria-labelledby="h1">
-  <div class="wrap uvod-grid">
-    <div class="uvod-in">
-      <p class="kicker">Žijeme s lehkostí · Radana Makariusová</p>
-      <h1 class="h1" id="h1">Jóga <em>mysli</em></h1>
-      <p class="podtitul">{{ "Změňte způsob, jakým pracujete se svou myslí."|nbsp }}</p>
-      <div class="akce">
-        <a class="tl" href="#formular" data-zajem="Úvodní setkání">Domluvit úvodní setkání</a>
-        <a class="tl tl-obrys" href="#akademie-h">Akademie Jógy mysli</a>
-      </div>
-      <ul class="uvod-kontakt">
-        <li><a href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></li>
-        <li><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></li>
-        <li>Praha a&nbsp;online</li>
-      </ul>
-    </div>
-    <div class="uvod-obraz jeviste">
-      <span class="dech" aria-hidden="true"></span><span class="dech dech-2" aria-hidden="true"></span>
-      <span class="obeh" aria-hidden="true"></span>
-      {{ m.kruh("o-duvere-ve-vyssi-ja", "(max-width: 900px) 72vw, 600px", eager=True, alt="Obraz O důvěře ve vyšší Já od Radany Makariusové") }}
-      <a class="uvod-stitek" href="{{ data.obrazy['o-duvere-ve-vyssi-ja'].url }}" target="_blank" rel="noopener"><span>Obraz</span> O důvěře ve vyšší Já {{ m.ven() }}</a>
+  <div class="wrap uvod-in">
+    <p class="kicker">Umění vnitřní vědomé pozornosti</p>
+    <h1 class="h1" id="h1">Jóga mysli</h1>
+    <span class="zlata-linka" aria-hidden="true"></span>
+    <p class="podtitul">{{ "Celostní přístup k vnitřní vědomé transformaci"|nbsp }}</p>
+  </div>
+  <div class="wrap uvod-foto-obal">
+    <span class="zlaty-kruh zk-1" aria-hidden="true"></span>
+    <span class="zlaty-kruh zk-2" aria-hidden="true"></span>
+    <figure class="uvod-foto ram">{{ img("sahara.jpg", "Písečné duny na Sahaře, kde Radana vede transformační cesty", "(max-width: 900px) 92vw, 1120px", eager=True, styl="object-position:50% 62%") }}</figure>
+  </div>
+  <div class="wrap uvod-pod">
+    <p class="velky-text">{{ "Cesta k poznání vlastního vnitřního potenciálu a umění žít s lehkostí."|nbsp }}</p>
+    <div class="akce">
+      <a class="tl" href="{{ url('o-joze-mysli') }}">Objevte Jógu mysli</a>
+      <a class="tl tl-obrys" href="#formular" data-zajem="Úvodní setkání">Úvodní setkání zdarma</a>
     </div>
   </div>
 </section>
 
-{# 1b · Pás obrazů z nitra: malé kruhy plynou do strany, po najetí se zastaví #}
-<section class="stuha" aria-label="Obrazy z nitra od Radany Makariusové">
-  <div class="stuha-pas">
-    {% for kolo in [0, 1] %}
-    <ul class="stuha-rada"{% if kolo %} aria-hidden="true"{% endif %}>
-      {% for slug in stuha %}{% set o = data.obrazy[slug] %}
-      <li><a href="{{ o.url }}" target="_blank" rel="noopener"{% if kolo %} tabindex="-1"{% endif %}>{{ m.kruh(slug, "168px", alt="" if kolo else "Obraz " ~ o.nazev) }}<span>{{ o.nazev }}</span></a></li>
+{# 2 · Filozofie: čtyři tenké zlaté kruhy #}
+<section class="sekce sekce-krem filozofie" aria-labelledby="filozofie-h">
+  <div class="wrap">
+    <div class="sekce-hlava stred">
+      <p class="kicker">Filozofie Jógy mysli</p>
+      <h2 class="h2" id="filozofie-h">Skutečná proměna vychází z&nbsp;nitra</h2>
+      <p class="perex">{{ "Vědomá práce s myslí, emocemi, tělem a energií jako cesta k vnitřní svobodě."|nbsp }}</p>
+    </div>
+    <ul class="ctyri">
+      {% for t in ["Mysl", "Emoce", "Tělo", "Energie"] %}
+      <li><span class="ctyri-kruh" aria-hidden="true"><i></i></span><span class="ctyri-nazev">{{ t }}</span></li>
       {% endfor %}
     </ul>
-    {% endfor %}
-  </div>
-</section>
-
-{# 2 · Co je Jóga mysli #}
-<section class="sekce" aria-labelledby="coje-h">
-  <div class="wrap uvodni-text">
-    <div>
-      <p class="kicker">Co je Jóga mysli</p>
-      <h2 class="h2" id="coje-h">Vše začíná uvnitř nás</h2>
-    </div>
-    <div class="text">
+    <div class="filozofie-text">
       <p class="velky-text">{{ "Jóga mysli je umění vnitřní vědomé pozornosti. Učí poznávat vlastní myšlenkové vzorce a vědomě s nimi zacházet – ke klidu, nadhledu a lehkosti."|nbsp }}</p>
       <p>{{ "Vytvořila jsem ji sama, během zhruba patnácti let, z inspirace z knih i z meditace. Nepodléhá žádnému jinému systému a není to koučinkový modul."|nbsp }}</p>
       <a class="odkaz" href="{{ url('o-joze-mysli') }}">Více o Józe mysli {{ m.sipka() }}</a>
@@ -62,44 +50,78 @@
   </div>
 </section>
 
-{# 3 · Akademie: jeden šťavnatý vínový pás, obraz O radosti v kruhu #}
-<section class="sekce sekce-vino akademie" aria-labelledby="akademie-h">
-  <div class="wrap akademie-grid">
-    <div class="akademie-text">
-      <p class="kicker">Individuální doprovázení</p>
-      <h2 class="h2" id="akademie-h">Akademie Jógy mysli</h2>
-      <p class="perex">{{ "Setkání jen pro vás. Rozhovor, mentální cvičení a uvolňující práce s tělem, vždy podle toho, co právě prožíváte."|nbsp }}</p>
-      <dl class="fakta-radky">
-        <div><dt>Kde</dt><dd>{{ "Osobně v Praze, nebo online"|nbsp }}</dd></div>
-        <div><dt>Jak často</dt><dd>{{ "Jedno setkání za 2 týdny"|nbsp }}</dd></div>
-        <div><dt>Jak dlouho</dt><dd>{{ "Půlroční, nebo roční program"|nbsp }}</dd></div>
-        <div><dt>Na zkoušku</dt><dd>{{ "od 2 500 Kč za setkání"|nbsp }}</dd></div>
-        <div><dt>Jak začít</dt><dd>{{ "Úvodní konzultace zdarma"|nbsp }}</dd></div>
-      </dl>
-      <div class="akce">
-        <a class="tl" href="#formular" data-zajem="Akademie Jógy mysli">Domluvit úvodní setkání</a>
-        <a class="odkaz" href="{{ url('akademie-jogy-mysli') }}">Programy a ceny {{ m.sipka() }}</a>
+{# 3 · Cesty vnitřní transformace: Akademie velká, procesy a cesty jako dvě karty #}
+<section class="sekce sekce-pisek cesty" aria-labelledby="cesty-h">
+  <div class="wrap">
+    <div class="sekce-hlava stred">
+      <p class="kicker">Cesty vnitřní transformace</p>
+      <h2 class="h2" id="cesty-h">Vyberte si, jak spolu půjdeme</h2>
+    </div>
+
+    <article class="akademie" aria-labelledby="akademie-h">
+      <figure class="akademie-foto ram">{{ img("prostor.jpg", "Pracovna Radany Makariusové v Praze, kde probíhají setkání Akademie", "(max-width: 900px) 92vw, 640px", styl="object-position:60% 50%") }}</figure>
+      <div class="akademie-text">
+        <p class="kicker">Individuální doprovázení</p>
+        <h3 class="h2" id="akademie-h">Akademie Jógy mysli</h3>
+        <p class="perex">{{ "Exkluzivní individuální doprovázení na cestě vnitřní transformace. Rozhovor, mentální cvičení a uvolňující práce s tělem, vždy podle toho, co právě prožíváte."|nbsp }}</p>
+        <dl class="fakta-radky">
+          <div><dt>Kde</dt><dd>{{ "Osobně v Praze, nebo online"|nbsp }}</dd></div>
+          <div><dt>Jak často</dt><dd>{{ "Jedno setkání za 2 týdny"|nbsp }}</dd></div>
+          <div><dt>Jak dlouho</dt><dd>{{ "Půlroční, nebo roční program"|nbsp }}</dd></div>
+          <div><dt>Na zkoušku</dt><dd>{{ "od 2 500 Kč za setkání"|nbsp }}</dd></div>
+          <div><dt>Jak začít</dt><dd>{{ "Úvodní konzultace zdarma"|nbsp }}</dd></div>
+        </dl>
+        <div class="akce">
+          <a class="tl" href="{{ url('akademie-jogy-mysli') }}">Poznejte Akademii</a>
+          <a class="odkaz" href="#formular" data-zajem="Akademie Jógy mysli">Domluvit úvodní setkání {{ m.sipka() }}</a>
+        </div>
       </div>
-    </div>
-    <div class="akademie-obraz jeviste" aria-hidden="true">
-      <span class="obeh"></span>
-      {{ m.kruh("o-radosti", "(max-width: 900px) 70vw, 560px") }}
-    </div>
+    </article>
+
+    <ul class="karty">
+      <li>
+        <a href="{{ url('transformativni-energeticke-procesy') }}">
+          <figure class="karta-foto">{{ img("proces-dotek.jpg", "Radana při transformačním energetickém procesu", "(max-width: 900px) 92vw, 560px", styl="object-position:62% 40%") }}</figure>
+          <span class="karta-text">
+            <span class="kicker">Praha · od 1&nbsp;999 Kč</span>
+            <span class="karta-nazev">Transformační energetické procesy</span>
+            <span class="karta-pozn">{{ "Jemná práce s energií v celém těle. Přináší úlevu, uvolnění a nové vhledy."|nbsp }}</span>
+            <span class="odkaz">Více o procesech {{ m.sipka() }}</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ url('retreaty') }}">
+          <figure class="karta-foto">{{ img("havaj.jpg", "Stopy v písku na pláži na Havaji", "(max-width: 900px) 92vw, 560px", styl="object-position:50% 68%") }}</figure>
+          <span class="karta-text">
+            <span class="kicker">Havaj · Sahara · Maledivy · Indočína</span>
+            <span class="karta-nazev">Transformační cesty a&nbsp;cestovatelské projekty</span>
+            <span class="karta-pozn">{{ "Cestování, které se stává vnitřní proměnou."|nbsp }}</span>
+            <span class="odkaz">Retreaty {{ m.sipka() }}</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <ul class="dalsi">
+      <li><a href="{{ url('audiomeditace') }}"><span>Meditace do uší</span><small>ukázka zdarma</small>{{ m.sipka() }}</a></li>
+      <li><a href="{{ url('online-kurz') }}"><span>Online kurz</span><small>připravujeme</small>{{ m.sipka() }}</a></li>
+    </ul>
   </div>
 </section>
 
 {# 4 · Radana #}
-<section class="sekce sekce-bila" aria-labelledby="radana-h">
+<section class="sekce sekce-krem" aria-labelledby="radana-h">
   <div class="wrap dvoj">
     <div class="radana-foto">
-      <figure class="foto foto-vysoka">{{ img("radana-zahrada.jpg", "PhDr. Radana Makariusová, Ph.D., v zahradě", "(max-width: 900px) 88vw, 560px", eager=False, styl="object-position:50% 28%") }}</figure>
-      <a class="radana-obraz" href="{{ data.obrazy['o-duvere-ve-vyssi-ja'].url }}" target="_blank" rel="noopener" aria-label="Obraz O důvěře ve vyšší Já v galerii Obrazy z nitra">{{ m.kruh("o-duvere-ve-vyssi-ja", "(max-width: 900px) 38vw, 220px") }}</a>
+      <span class="zlaty-kruh zk-radana" aria-hidden="true"></span>
+      <figure class="foto foto-vysoka ram">{{ img("radana-zahrada.jpg", "PhDr. Radana Makariusová, Ph.D., v zahradě", "(max-width: 900px) 88vw, 520px", styl="object-position:50% 28%") }}</figure>
     </div>
     <div class="dvoj-text">
       <p class="kicker">Kdo vás bude doprovázet</p>
       <h2 class="h2" id="radana-h">Jsem Radana Makariusová</h2>
       <p class="perex">{{ "Práci s myslí se věnuji od mládí. Z let vlastní praxe vznikla Jóga mysli – a dnes v Akademii doprovázím druhé na jejich cestě k vnitřnímu klidu."|nbsp }}</p>
-      <p>{{ "Maluji také energetické obrazy s poselstvími. Jeden z nich, O důvěře ve vyšší Já, provází i tento web."|nbsp }}</p>
+      <p>{{ "Maluji také energetické obrazy s poselstvími. Najdete je v galerii Obrazy z nitra."|nbsp }}</p>
       <div class="akce">
         <a class="odkaz" href="{{ url('o-mne') }}">Více o mně {{ m.sipka() }}</a>
         <a class="odkaz" href="{{ site.obrazy_url }}" target="_blank" rel="noopener">Obrazy z&nbsp;nitra {{ m.ven() }}</a>
@@ -109,26 +131,23 @@
 </section>
 
 {# 5 · Zkušenosti #}
-<section class="sekce" aria-labelledby="slova-h">
+<section class="sekce sekce-vanilka" aria-labelledby="slova-h">
   <div class="wrap">
-    {{ m.nadpis("Jak Jógu mysli prožívají ostatní", "Zkušenosti klientů", hid="slova-h") }}
+    {{ m.nadpis("Jak Jógu mysli prožívají ostatní", "Zkušenosti klientů", hid="slova-h", stred=True) }}
     <div class="citaty">
       {% for r in data.reference[:3] %}{{ m.svedectvi(r) }}{% endfor %}
     </div>
-    <div class="akce"><a class="odkaz" href="{{ url('reference') }}">Všechny zkušenosti {{ m.sipka() }}</a></div>
+    <div class="akce akce-stred"><a class="odkaz" href="{{ url('reference') }}">Všechny zkušenosti {{ m.sipka() }}</a></div>
   </div>
 </section>
 
-{# 6 · Další možnosti: čtyři karty, každá se svým obrazem v kruhu #}
-<section class="sekce sekce-bila" aria-labelledby="moznosti-h">
-  <div class="wrap">
-    {{ m.nadpis("Další možnosti", "Jak jinak poznat Jógu mysli", hid="moznosti-h") }}
-    <ul class="moznosti">
-      <li><a href="{{ url('audiomeditace') }}">{{ m.kruh("o-dobru", "(max-width: 640px) 96px, 220px") }}<span class="moznost-nazev">Meditace do uší</span><span class="moznost-pozn">ukázka zdarma</span>{{ m.sipka() }}</a></li>
-      <li><a href="{{ url('transformativni-energeticke-procesy') }}">{{ m.kruh("o-spolupraci", "(max-width: 640px) 96px, 220px") }}<span class="moznost-nazev">Transformativní procesy</span><span class="moznost-pozn">od 1&nbsp;999 Kč</span>{{ m.sipka() }}</a></li>
-      <li><a href="{{ url('retreaty') }}">{{ m.kruh("o-odvaze", "(max-width: 640px) 96px, 220px") }}<span class="moznost-nazev">Retreaty</span><span class="moznost-pozn">Havaj, Sahara, Maledivy, Indočína</span>{{ m.sipka() }}</a></li>
-      <li><a href="{{ url('online-kurz') }}">{{ m.kruh("o-smireni", "(max-width: 640px) 96px, 220px") }}<span class="moznost-nazev">Online kurz</span><span class="moznost-pozn">připravujeme</span>{{ m.sipka() }}</a></li>
-    </ul>
+{# 6 · Nadační fond – zatím jen tichá zmínka, text dodá Radana #}
+<section class="nadace sekce-pisek" aria-labelledby="nadace-h">
+  <div class="wrap nadace-in">
+    <span class="zlaty-kruh zk-nadace" aria-hidden="true"></span>
+    <p class="kicker">Nadační fond</p>
+    <h2 class="h2" id="nadace-h">Jak myslíme, tak žijeme</h2>
+    <p class="nadace-pozn">Připravujeme</p>
   </div>
 </section>
 
