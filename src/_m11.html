@@ -25,7 +25,6 @@
       {% if perex %}<p class="podtitul">{{ perex|nbsp }}</p>{% endif %}
       {% if c %}{{ c() }}{% endif %}
     </div>
-    {% if obraz %}<div class="hlava-kruhy" aria-hidden="true"><span></span><span></span><i></i></div>{% endif %}
   </div>
   {% if obraz %}<div class="pozadi-obraz" aria-hidden="true">{{ img(data.obrazy[obraz].img, "", "(max-width: 900px) 100vw, 60vw", eager=True) }}</div>{% endif %}
 </section>
