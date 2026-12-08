@@ -119,6 +119,11 @@ class Obrazky:
         return Markup(f'<img src="{self.base}{nejv}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}"{a}{c}{s} '
                       f'{nacitani} decoding="async">')
 
+    def srcset(self, nazev):
+        """v13: srcset pro <source> v <picture> (různý ořez na mobil a na šířku)."""
+        i = self._zpracuj(nazev)
+        return ", ".join(f"{self.base}{p} {w_}w" for w_, _, p in i["varianty"])
+
     def img_url(self, nazev, w=1280):
         i = self._zpracuj(nazev)
         if not i["raster"]:
@@ -210,7 +215,7 @@ def main():
         j = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": q}, ensure_ascii=False)
         return Markup('<script type="application/ld+json">' + j.replace("</", "<\\/") + "</script>")
     env.globals["faq_ld"] = faq_ld
-    env.globals.update(site=site, data=data, base=base, asset=asset, url=url, img=obr.img, img_url=obr.img_url,
+    env.globals.update(site=site, data=data, base=base, asset=asset, url=url, img=obr.img, img_url=obr.img_url, srcset=obr.srcset,
                        og_url=og_url, jsonld=jsonld(site), titulek="", popis="", cesta="", noindex=False)
     stranky = []
     for f in sorted(os.listdir(SRC)):

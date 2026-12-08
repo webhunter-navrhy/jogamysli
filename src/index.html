@@ -9,25 +9,33 @@
 
 {# v12 (7. 12. 2026) podle WhatsAppu Radany: místo tvarů a kruhů její obrazy jemně v pozadí (jako na joga-mysli.cz),
    jako první obrázek její fotka stop v písku k východu slunce, video ze současného webu, jasná nabídka pěti služeb jako na současném webu,
-   výraznější sekce a pás „Žijeme s lehkostí“ – Jóga mysli a Obrazy z nitra jako jedna rodina. #}
+   výraznější sekce a pás „Žijeme s lehkostí“ – Jóga mysli a Obrazy z nitra jako jedna rodina.
+   v13 (8. 12. 2026) podle WhatsAppu Radany: úvodní informace elegantně přímo ve fotce a vycentrované jako na Obrazech z nitra (ať je vidět,
+   že jsou weby jedna rodina), stopy v písku vedou rovně do slunce (fotka upravená, originál stopy-v-pisku.jpg zůstává), celý web vycentrovaný. #}
 
-{# 1 · Úvod: text vlevo na jejím obraze v pozadí, vpravo fotka stop v písku k východu slunce #}
-<section class="uvod12" aria-labelledby="h1">
-  <div class="pozadi-obraz po-uvod" aria-hidden="true">{{ img("obraz-hero.jpg", "", "(max-width: 900px) 100vw, 55vw", eager=True) }}</div>
-  <figure class="uvod12-foto">{{ img("stopy-v-pisku.jpg", "Stopy v písku vedoucí k vycházejícímu slunci nad mořem", "(max-width: 900px) 100vw, 48vw", eager=True, styl="object-position:50% 24%") }}</figure>
-  <div class="wrap uvod12-in">
-    <div class="uvod12-text">
-      <p class="kicker">Umění vnitřní vědomé pozornosti</p>
-      <h1 class="h1" id="h1">Jóga mysli</h1>
-      <span class="zlata-linka" aria-hidden="true"></span>
-      <p class="podtitul">{{ "Celostní přístup k vnitřní vědomé transformaci"|nbsp }}</p>
-      <p class="velky-text">{{ "Cesta k poznání vlastního vnitřního potenciálu a umění žít s lehkostí."|nbsp }}</p>
-      <div class="akce">
-        <a class="tl" href="#formular" data-zajem="Úvodní setkání">Úvodní setkání zdarma</a>
-        <a class="odkaz" href="#nabidka">Co vám mohu nabídnout {{ m.sipka() }}</a>
-      </div>
+{# 1 · Úvod (v13): celá fotka stop v písku do slunce, úvodní informace vycentrované přímo ve fotce – stejně jako Obrazy z nitra #}
+<section class="uvod13" aria-labelledby="h1">
+  <picture class="uvod13-foto">
+    <source media="(max-width: 760px)" srcset="{{ srcset('stopy-do-slunce.jpg') }}" sizes="100vw">
+    {{ img("stopy-do-slunce-siroke.jpg", "Stopy v písku vedoucí rovně k vycházejícímu slunci nad mořem", "100vw", eager=True) }}
+  </picture>
+  <div class="wrap uvod13-in">
+    <p class="kicker">Umění vnitřní vědomé pozornosti</p>
+    <h1 class="h1" id="h1">Jóga mysli</h1>
+    <span class="zlata-linka" aria-hidden="true"></span>
+    <p class="podtitul">{{ "Celostní přístup k vnitřní vědomé transformaci"|nbsp }}</p>
+    <p class="velky-text">{{ "Cesta k poznání vlastního vnitřního potenciálu a umění žít s lehkostí."|nbsp }}</p>
+    <div class="akce">
+      <a class="tl" href="#formular" data-zajem="Úvodní setkání">Úvodní setkání zdarma</a>
+      <a class="tl tl-obrys" href="#nabidka">Co vám mohu nabídnout</a>
     </div>
   </div>
+  <ul class="uvod13-kontakt">
+    <li><a href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></li>
+    <li><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></li>
+    <li>Praha a&nbsp;online</li>
+  </ul>
+  <a class="uvod13-dolu" href="#nabidka" aria-label="Pokračovat na nabídku"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
 </section>
 
 {# 2 · Nabídka: pět služeb na jejích obrazech, stejně jako na současném webu #}
