@@ -1,0 +1,122 @@
+/* ===== v13 (8. 12. 2026) – podle WhatsAppu Radany: úvodní informace elegantně přímo ve fotce a vycentrované jako na Obrazech z nitra
+   (stejná stavba: proložený nadtitulek, velký patkový název, kurzíva, oblá zlatá tlačítka, kontakty dole, šipka dolů),
+   stopy v písku vedou rovně do slunce a celý web je vycentrovaný na střed. */
+
+/* 1 · úvod přes celou fotku */
+.uvod13 { position: relative; isolation: isolate; overflow: clip; min-height: max(660px, min(100svh, 1000px)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 190px 0 170px; text-align: center; color: #fff; background: #c9a374; }
+.uvod13-foto, .uvod13-foto img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.uvod13-foto img { object-fit: cover; object-position: 50% 28%; }
+/* teplé ztmavení jen kolem textu: slunce a obloha zůstávají světlé, stopy čitelné */
+.uvod13::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 58%, rgba(74, 52, 30, .42), rgba(74, 52, 30, 0) 100%),
+    linear-gradient(180deg, rgba(92, 66, 38, 0) 0%, rgba(92, 66, 38, .06) 30%, rgba(80, 56, 32, .30) 62%, rgba(66, 46, 26, .52) 100%); }
+.uvod13-in { position: relative; display: flex; flex-direction: column; align-items: center; text-shadow: 0 2px 26px rgba(70, 46, 22, .45), 0 1px 3px rgba(70, 46, 22, .25); }
+.uvod13 .kicker { margin: 0 0 22px; color: #fff; font-size: 13px; letter-spacing: .34em; }
+.uvod13 .h1 { color: #fff; font-size: clamp(64px, 7.8vw, 124px); line-height: 1; letter-spacing: -.01em; }
+.uvod13 .zlata-linka { margin: 30px auto 0; background: #f0d9a8; box-shadow: 0 1px 8px rgba(70, 46, 22, .35); }
+.uvod13 .podtitul { margin: 24px 0 0; color: #fff; font-size: clamp(22px, 2vw, 28px); }
+.uvod13 .velky-text { max-width: 640px; margin: 18px auto 0; color: rgba(255, 255, 255, .94); font-size: clamp(19px, 1.6vw, 22px); }
+.uvod13 .akce { justify-content: center; margin-top: 40px; text-shadow: none; }
+.uvod13 .tl { background: var(--vino); border-color: var(--vino); color: #fff; box-shadow: 0 18px 40px -22px rgba(60, 40, 20, .7); }
+.uvod13 .tl:hover { background: #f3e3c0; border-color: #f3e3c0; color: var(--burgundy); }
+.uvod13 .tl-obrys { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .75); color: #fff; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.uvod13 .tl-obrys:hover { background: #fff; border-color: #fff; color: var(--burgundy); }
+.uvod13-kontakt { position: absolute; left: 0; right: 0; bottom: 62px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 0; list-style: none; margin: 0; padding: 0 var(--gutter); font: 500 14.5px/1.4 var(--sans); letter-spacing: .04em; color: #fff; text-shadow: 0 1px 12px rgba(60, 40, 20, .55); }
+.uvod13-kontakt li + li::before { content: ""; display: inline-block; width: 1px; height: 14px; margin: 0 26px; background: rgba(255, 255, 255, .5); vertical-align: -2px; }
+.uvod13-kontakt a { color: inherit; text-decoration: none; }
+.uvod13-kontakt a:hover { color: #f3e3c0; }
+.uvod13-dolu { position: absolute; left: 50%; bottom: 18px; width: 44px; height: 32px; margin-left: -22px; display: grid; place-items: center; color: #fff; opacity: .85; }
+.uvod13-dolu svg { width: 22px; height: 13px; }
+.uvod13-dolu:hover { opacity: 1; }
+
+/* lišta nad fotkou: bílé písmo jako na Obrazech z nitra, po odscrollování zpět světlá */
+.domu .hl:not(.pevna) { color: #fff; text-shadow: 0 1px 10px rgba(70, 46, 22, .35); }
+.domu .hl:not(.pevna) .hl-tl { color: #fff; border-color: rgba(255, 255, 255, .7); }
+.domu .hl:not(.pevna) .hl-tl:hover { background: #fff; color: var(--burgundy); }
+.domu .hl:not(.pevna) .nav-hlavni > li > a:hover, .domu .hl:not(.pevna) .nav-pod-tl:hover, .domu .hl:not(.pevna) .hl-obrazy:hover { color: #f3e3c0; }
+.domu .hl:not(.pevna) .nav-pod { text-shadow: none; }
+
+/* 2–8 · celý web vycentrovaný na střed */
+.sekce-hlava { text-align: center; margin-left: auto; margin-right: auto; }
+.sekce-hlava .zlata-linka { margin-left: auto; margin-right: auto; }
+
+/* filozofie: jeden sloupec na střed */
+.filozofie12-in { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 860px; margin: 0 auto; text-align: center; }
+.filozofie12 .po-vlevo { left: 50%; right: auto; width: min(1000px, 100%); transform: translateX(-50%); -webkit-mask: radial-gradient(ellipse 60% 66% at 50% 50%, #000 22%, transparent 72%); mask: radial-gradient(ellipse 60% 66% at 50% 50%, #000 22%, transparent 72%); }
+.ctyri12 { justify-content: center; }
+.filozofie12-text .velky-text { max-width: 760px; margin-left: auto; margin-right: auto; }
+.filozofie12-text p:not(.velky-text) { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* Akademie: fotka nahoře, text a fakta pod ní na střed, fakta souměrně kolem osy */
+.akademie12 .akademie { grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 5vw, 64px); max-width: 980px; margin: 0 auto; justify-items: center; text-align: center; }
+.akademie12 .akademie-foto { width: 100%; aspect-ratio: 16 / 8; }
+.akademie12 .akademie-text { display: flex; flex-direction: column; align-items: center; }
+.akademie12 .akademie-text .perex { max-width: 680px; margin-left: auto; margin-right: auto; }
+.akademie12 .fakta-radky { width: 100%; max-width: 680px; margin-left: auto; margin-right: auto; }
+.akademie12 .fakta-radky div { grid-template-columns: 1fr 1fr; gap: 28px; }
+.akademie12 .fakta-radky dt { text-align: right; }
+.akademie12 .fakta-radky dd { text-align: left; }
+.akademie12 .akce { justify-content: center; }
+
+/* Radana: fotka nahoře, text pod ní na střed */
+.radana12 .dvoj { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(40px, 5vw, 60px); text-align: center; }
+.radana12 .foto { width: min(440px, 100%); }
+.radana12 .dvoj-text { max-width: 680px; }
+.radana12 .akce { justify-content: center; }
+
+/* zkušenosti a rodina: text v kartách na střed */
+.zkusenosti12 .citaty .svedectvi { text-align: center; }
+.zkusenosti12 .citaty .svedectvi::before { left: 50%; transform: translateX(-50%); }
+.rodina-dvere a { align-items: center; text-align: center; }
+.rodina-dvere .pozadi-obraz { left: 50%; right: auto; width: 80%; transform: translateX(-50%); }
+.rodina-text { margin-left: auto; margin-right: auto; }
+
+/* formulář: nadpis a kontakty na střed, formulář pod nimi */
+.kontakt-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 48px; text-align: center; }
+.kontakt-text { max-width: 720px; }
+.kontakt-text .podtitul { margin-left: auto; margin-right: auto; }
+.kontakty { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 48px; }
+.kontakty li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.kontakt-grid .formular { width: 100%; max-width: 560px; text-align: left; }
+.pozadi-kontakt { left: 50%; right: auto; width: min(1100px, 100%); transform: translateX(-50%); }
+
+/* hlavičky podstránek na střed */
+.hlava-in { margin-left: auto; margin-right: auto; text-align: center; }
+.hlava-in .akce { justify-content: center; }
+.hlava .pozadi-obraz { left: 50%; right: auto; transform: translateX(-50%); }
+
+@media (max-width: 900px) {
+  .uvod13 { padding: 150px 0 170px; }
+  .uvod13-kontakt li + li::before { margin: 0 16px; }
+  .akademie12 .akademie-foto { aspect-ratio: 3 / 2; }
+  .filozofie12 .po-vlevo, .pozadi-kontakt, .hlava .pozadi-obraz, .rodina-dvere .pozadi-obraz { left: 0; width: 100%; transform: none; }
+}
+@media (max-width: 760px) {
+  .uvod13 { min-height: max(620px, 100svh); padding: 128px 0 150px; justify-content: flex-end; }
+  .uvod13-foto img { object-position: 50% 0; }
+  .uvod13::before { background:
+    radial-gradient(ellipse 90% 42% at 50% 66%, rgba(74, 52, 30, .40), rgba(74, 52, 30, 0) 100%),
+    linear-gradient(180deg, rgba(92, 66, 38, 0) 0%, rgba(92, 66, 38, .05) 32%, rgba(80, 56, 32, .34) 60%, rgba(66, 46, 26, .58) 100%); }
+  .uvod13 .kicker { font-size: 11.5px; letter-spacing: .26em; margin-bottom: 16px; }
+  .uvod13 .h1 { font-size: clamp(56px, 16.5vw, 82px); }
+  .uvod13 .zlata-linka { margin-top: 22px; width: 90px; }
+  .uvod13 .podtitul { margin-top: 18px; font-size: 21px; }
+  .uvod13 .velky-text { font-size: 18px; margin-top: 12px; }
+  .uvod13 .akce { flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; width: 100%; }
+  .uvod13 .akce .tl { width: min(320px, 100%); }
+  .uvod13-kontakt { bottom: 58px; font-size: 13.5px; }
+  .uvod13-kontakt li:last-child { display: none; }
+  .akademie12 .fakta-radky div { grid-template-columns: 1fr; gap: 2px; }
+  .akademie12 .fakta-radky dt, .akademie12 .fakta-radky dd { text-align: center; }
+  .kontakty { flex-direction: column; align-items: center; }
+  .paticka-grid { text-align: center; justify-items: center; }
+  .paticka-kontakt li { grid-template-columns: auto; gap: 2px; justify-items: center; }
+  .paticka-nav { columns: 1; }
+  .paticka-obrazy { grid-template-columns: auto; justify-items: center; gap: 12px; }
+  .paticka-obrazy b { justify-content: center; }
+  .paticka-spodek .wrap { align-items: center; text-align: center; }
+}
+@media (max-width: 380px) {
+  .uvod13-kontakt li:nth-child(1) { display: none; }
+}
