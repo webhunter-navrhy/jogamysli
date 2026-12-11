@@ -1,0 +1,47 @@
+/* ===== v14 (11. 12. 2026) – podle WhatsAppu Radany: oblá tlačítka, větší logo, nadpis pryč ze slunce
+   (text dole nad pískem, slunce a stopy k němu zůstávají volné), jednoduchá úvodka se čtyřmi cestami. */
+
+/* oblá tlačítka všude (jako na Obrazech z nitra) */
+.tl, .sluzba-tl, .temata a { border-radius: 999px; }
+.tl { padding-left: 30px; padding-right: 30px; }
+
+/* větší logo */
+.logo img { height: 78px; }
+.hl.pevna .logo img { height: 54px; }
+
+/* úvod: text dole přes písek, slunce nahoře zůstává čisté */
+.uvod13 { justify-content: flex-end; padding: 200px 0 150px; }
+.uvod13-foto img { object-position: 50% 22%; }
+.uvod13::before { background:
+  radial-gradient(ellipse 50% 34% at 50% 70%, rgba(74, 52, 30, .42), rgba(74, 52, 30, 0) 100%),
+  linear-gradient(180deg, rgba(92, 66, 38, 0) 0%, rgba(92, 66, 38, 0) 40%, rgba(80, 56, 32, .30) 68%, rgba(66, 46, 26, .56) 100%); }
+
+/* čtyři cesty */
+.sluzby14 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: clamp(40px, 5vw, 60px); }
+.sluzby14 a { min-height: 460px; padding: 50px 28px 36px; }
+.sluzby14 .sluzba-text { font-size: 17px; }
+.nabidka14 .perex { max-width: 680px; }
+.nabidka14-dalsi { margin: 44px 0 0; text-align: center; font-size: 17px; }
+
+/* rodina – jen krátce */
+.rodina14 .sekce-hlava { margin-bottom: 0; }
+.rodina14 .akce { margin-top: 30px; }
+
+@media (max-width: 1180px) {
+  .sluzby14 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sluzby14 li, .sluzby14 li:nth-child(4), .sluzby14 li:last-child { grid-column: auto; }
+  .sluzby14 a { min-height: 380px; }
+}
+@media (max-width: 900px) {
+  .logo img { height: 56px; }
+  .hl.pevna .logo img { height: 44px; }
+  .uvod13 { padding: 170px 0 150px; }
+}
+@media (max-width: 760px) {
+  .uvod13 { padding: 130px 0 140px; }
+  .uvod13-foto img { object-position: 50% 0; }
+}
+@media (max-width: 640px) {
+  .sluzby14 { grid-template-columns: 1fr; }
+  .sluzby14 a { min-height: 0; padding: 40px 24px 32px; }
+}

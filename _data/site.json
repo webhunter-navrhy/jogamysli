@@ -5,7 +5,7 @@
  "url": "https://webhunter-navrhy.github.io/jogamysli/",
  "base": "/jogamysli/",
  "lang": "cs",
- "popis": "Jóga mysli: vlastní přístup PhDr. Radany Makariusové k práci s myslí. Individuální Akademie Jógy mysli osobně v Praze i online, meditace, transformativní procesy a retreaty.",
+ "popis": "Jóga mysli PhDr. Radany Makariusové: práce s myslí a emocemi, zklidnění mysli, vnitřní klid a rovnováha. Individuální provázení v Akademii Jógy mysli v Praze i online, transformační energetické procesy a transformační cesty.",
  "navrh": true,
  "domena": "joga-mysli.cz",
  "og_image": "og.jpg",
@@ -56,17 +56,12 @@
      "href": "audiomeditace"
     },
     {
-     "text": "Transformativní procesy",
+     "text": "Transformační energetické procesy",
      "href": "transformativni-energeticke-procesy"
     },
     {
-     "text": "Retreaty",
+     "text": "Transformační cesty",
      "href": "retreaty"
-    },
-    {
-     "text": "Online kurz",
-     "href": "online-kurz",
-     "pozn": "připravujeme"
     }
    ]
   },

@@ -4,7 +4,7 @@
   "nazev": "Akademie Jógy mysli",
   "href": "akademie-jogy-mysli",
   "obraz": "obraz-akademie.jpg",
-  "veta": "Individuální doprovázení za účelem schopnosti vnitřního klidu.",
+  "veta": "Dlouhodobé individuální provázení na cestě k vnitřní svobodě, umění vědomě utvářet svůj vnitřní svět a žít s lehkostí.",
   "akce": "To chci",
   "detail": "Roční, půlroční nebo zkušební program, osobně i online.",
   "barva": "#e9bd2e"
@@ -14,7 +14,7 @@
   "nazev": "Transformační energetické procesy",
   "href": "transformativni-energeticke-procesy",
   "obraz": "obraz-procesy.jpg",
-  "veta": "Transformativní procesy vedoucí k uvolnění energetických center.",
+  "veta": "Dopřejte si prostor pro hluboké uvolnění, obnovu vnitřní rovnováhy a propojení mysli, těla a energie.",
   "akce": "Rezervovat",
   "detail": "90 minut až celodenní workshop, od 1 999 Kč.",
   "barva": "#f6a04a"
@@ -31,22 +31,12 @@
  },
  {
   "klic": "retreaty",
-  "nazev": "Retreaty",
+  "nazev": "Transformační cesty",
   "href": "retreaty",
   "obraz": "obraz-retreaty.jpg",
-  "veta": "Transformativní cestování přinášející nová poznání.",
+  "veta": "Vystupte z každodenního rytmu, získejte nový životní nadhled a objevte hlubší spojení se sebou.",
   "akce": "Mám zájem",
   "detail": "Havaj, Sahara, Maledivy, Indočína, v Česku i na míru.",
   "barva": "#c9b48a"
- },
- {
-  "klic": "online",
-  "nazev": "Online kurz",
-  "href": "online-kurz",
-  "obraz": "obraz-online.jpg",
-  "veta": "Jógu mysli můžete studovat i online u vás doma.",
-  "akce": "Připravujeme",
-  "detail": "10 lekcí, 10 témat práce s myslí, 10 mentálních technik.",
-  "barva": "#ec7a3a"
  }
 ]
